@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 240 15% 5%;
+  --foreground: 210 40% 98%;
+  --card: 240 12% 8%;
+  --border: 240 10% 18%;
+  --muted: 240 8% 14%;
+  --muted-foreground: 240 5% 65%;
+  --primary: 258 90% 66%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 189 94% 55%;
+  --accent-foreground: 0 0% 100%;
+  --success: 152 69% 45%;
+  --warning: 38 92% 55%;
+  --danger: 0 84% 63%;
+  --radius: 0.75rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.35);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+.glass {
+  background: hsl(var(--card) / 0.55);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid hsl(var(--border) / 0.8);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, hsl(258 90% 70%), hsl(189 94% 60%), hsl(258 90% 70%));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 6s ease infinite;
+}
+
+.prose-academy {
+  max-width: 74ch;
+  color: hsl(var(--foreground) / 0.92);
+  line-height: 1.75;
+}
+.prose-academy p {
+  margin-bottom: 1.1em;
+  color: hsl(var(--muted-foreground));
+}
+.prose-academy strong {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.prose-academy h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: hsl(var(--foreground));
+  scroll-margin-top: 100px;
+}
+.prose-academy h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: hsl(var(--foreground));
+  scroll-margin-top: 100px;
+}
+.prose-academy ul, .prose-academy ol {
+  margin: 0 0 1.1em 1.25em;
+  color: hsl(var(--muted-foreground));
+}
+.prose-academy li {
+  margin-bottom: 0.4em;
+}
+.prose-academy code:not(pre code) {
+  background: hsl(var(--muted));
+  color: hsl(var(--accent));
+  padding: 0.15em 0.4em;
+  border-radius: 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose-academy a {
+  color: hsl(var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.35) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, hsl(var(--muted-foreground)) 0%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.5s infinite linear;
+}
